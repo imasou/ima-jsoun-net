@@ -24,7 +24,7 @@ class Config:
     feed_url: str = ""
     feed_page: str = ""
     inline_css: bool = True
-    pdf_preview: str = "viewer"
+    pdf_preview: str = "images"
     preload_fonts: list[str] = field(default_factory=list)
     other_sites: list[tuple[str, str]] = field(default_factory=list)
     pages: list[tuple[str, str]] = field(default_factory=lambda: [("index", "home")])
