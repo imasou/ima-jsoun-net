@@ -64,11 +64,14 @@ Before committing, install the tools once with `pip install -r requirements-dev.
 black .
 ruff check .
 npx --yes eslint@9.17.0 .
+npx --yes -p typescript@5.7.2 tsc -p .
 python3 -m unittest discover -s tests
 npx --yes prettier@3.3.3 --write "static/**/*.{js,css,html}"
 ```
 
-Python follows PEP 8 as formatted by `black`; JavaScript and CSS are formatted by Prettier. Keep functions under 60 lines and leave no linter warnings. CI runs the same checks on every push.
+Python follows PEP 8 as formatted by `black`; JavaScript and CSS are formatted by Prettier. Keep functions under 60 lines and leave no linter warnings. CI runs the same checks on pull requests and on pushes to `main`.
+
+`static/site.js` stays plain JavaScript with no build step. It starts with `// @ts-check` and uses JSDoc types, which `tsc -p .` checks (see `tsconfig.json`).
 
 ## Configuration
 
@@ -139,7 +142,7 @@ The `feed` button is hidden unless you set one of these:
   pyftsubset font.woff2 --unicodes="U+0020-007E,U+00B7,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2026" \
     --layout-features='kern,liga' --no-hinting --desubroutinize --flavor=woff2 --output-file=static/fonts/font.woff2
   ```
-- **Markup:** the page skeleton is the `TEMPLATE` string at the top of `build.py`.
+- **Markup:** the page skeleton is `templates/page.html`.
 - **Behaviour:** `static/site.js` holds the theme toggle, the section highlight, the springy side
   lists and the page fade. Delete the file (and its `<script>` tag in the template) if you want a
   JavaScript-free site; everything else keeps working.
@@ -167,7 +170,7 @@ not work on most phones.
 
 ## Deploying
 
-The output is plain files in `public/`, so any static host works. The build runs in Python 3.9+
+The output is plain files in `public/`, so any static host works. The build runs in Python 3.10+
 (Python 3.11+ needs nothing extra; older versions install `tomli` from `requirements.txt`).
 
 ### Cloudflare Pages
@@ -202,6 +205,7 @@ Run the build and upload `public/`.
 `static/_headers` sets a few conservative headers: no referrer, no MIME sniffing, framing only by the
 same origin (this keeps the `"viewer"` PDF preview working), and long caching for fonts. It is only used by
 hosts that understand the `_headers` format. Equivalent settings can be made in any web server.
+It also sends a Content-Security-Policy in report-only mode: the browser console names anything the policy would block, and nothing is blocked. The theme script is allowed by its hash, which a test keeps current.
 
 ## How it works
 
@@ -242,6 +246,7 @@ with `noopener noreferrer`.
 
 ## Licences and credits
 
+- The code is under the [MIT License](LICENSE). The content (`content/`, including `static/resumé.pdf`) is not: all rights are reserved.
 - Built from the [static website template](https://github.com/imasou/static-website-template).
 - Fonts in `static/fonts/` are [IM Fell English](https://fonts.google.com/specimen/IM+Fell+English)
   and [JetBrains Mono](https://www.jetbrains.com/lp/mono/), both under the SIL Open Font License 1.1.
