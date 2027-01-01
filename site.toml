@@ -27,7 +27,7 @@ url = "https://blog.jsoun.net/"
 
 [[other_sites]]
 label = "palace"
-url = "https://museum.jsoun.net/"
+url = "https://museum.jsoun.net/?from=portfolio"
 
 # Pages: each needs content/<file>.md. The first entry must be "index" (the home page).
 [[pages]]
