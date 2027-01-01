@@ -141,6 +141,8 @@ class Site(PreviewMixin, FeedMixin):
             address=html.escape(cfg.address),
             status=html.escape(cfg.status),
             updated=datetime.date.today().strftime("%B %Y").lower(),
+            year=datetime.date.today().year,
+            owner=html.escape(cfg.name),
             feed_button=feed_button,
             sections=sections,
             body=body,
