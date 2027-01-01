@@ -2,6 +2,7 @@
 
 import base64
 import contextlib
+import datetime
 import hashlib
 import io
 import pathlib
@@ -223,6 +224,7 @@ class BuildTests(unittest.TestCase):
         # static/ is copied
         self.assertTrue((site.out / "site.js").exists())
         self.assertIn("<title>Test Site</title>", index)
+        self.assertIn(f"© {datetime.date.today().year} Test Site</span>", index)
         # escaped
         self.assertIn("A &lt;test&gt; description", index)
         # Inline css
